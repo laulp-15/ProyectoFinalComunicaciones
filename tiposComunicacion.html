@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tipos de Comunicación | La Comunicación</title>
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ── Word Viewer Modal ─────────────────────────────────── */
+        .docx-modal .modal-dialog {
+            max-width: 860px;
+        }
+
+        .docx-modal .modal-header {
+            background: var(--dark);
+            border-bottom: 2px solid var(--primary);
+            padding: 1rem 1.4rem;
+        }
+
+        .docx-modal .modal-title {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .docx-modal .btn-close {
+            filter: invert(1);
+        }
+
+        .docx-modal .modal-body {
+            padding: 0;
+            background: #f0f0f0;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .docx-viewer-toolbar {
+            background: #e8e8e8;
+            border-bottom: 1px solid #d0d0d0;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .docx-viewer-toolbar i {
+            font-size: 1rem;
+        }
+
+        #docxRenderArea {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: white;
+            min-height: 480px;
+        }
+
+        #docxRenderArea.loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+        }
+
+        .docx-drop-zone {
+            border: 2px dashed rgba(164, 25, 91, 0.3);
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+            background: var(--primary-light);
+            color: var(--gray);
+            font-size: 0.88rem;
+            transition: border-color 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .docx-drop-zone:hover,
+        .docx-drop-zone.drag-over {
+            border-color: var(--primary);
+            background: #f3e0ec;
+        }
+
+        .docx-drop-zone i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            opacity: 0.5;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        /* Rendered DOCX styles */
+        #docxRenderArea table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+        }
+
+        #docxRenderArea td,
+        #docxRenderArea th {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+        }
+
+        #docxRenderArea h1,
+        #docxRenderArea h2,
+        #docxRenderArea h3 {
+            color: var(--dark);
+            margin: 1rem 0 0.4rem;
+        }
+
+        #docxRenderArea p {
+            line-height: 1.7;
+            font-size: 0.93rem;
+            color: #333;
+        }
+
+        .reflexion-fila {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2rem 2.4rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .reflexion-fila:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .reflexion-fila-header {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .reflexion-fila-nombre {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: block;
+        }
+
+        .reflexion-fila-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .reflexion-fila p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        @media (max-width: 767px) {
+            .reflexion-fila {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ════ NAVBAR ════ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-chat-quote-fill me-2" style="color:var(--primary)"></i>La <span>Comunicación</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tiposComunicacion.html">Tipos de Comunicación</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="funcionesLenguaje.html">Funciones del Lenguaje</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="comunicacionNoVerbal.html">Comunicación No Verbal</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ════ PAGE HEADER ════ -->
+    <header class="page-header">
+        <div class="page-header-bg"></div>
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active">Tipos de Comunicación</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-diagram-3 me-3" style="color:var(--primary)"></i>Tipos de Comunicación</h1>
+            <p>Conoce las distintas formas en que los seres humanos nos expresamos e interactuamos entre sí.</p>
+        </div>
+    </header>
+
+    <!-- ════ DEFINICIÓN INTRODUCTORIA ════ -->
+    <section class="content-section">
+        <div class="container">
+
+            <!-- Imagen + Definición -->
+            <div class="row g-5 align-items-center mb-5">
+                <div class="col-lg-5 reveal">
+                    <img src="img/tipos-de-comunicacion.png" alt="Tipos de Comunicación"
+                        style="width:100%; border-radius:var(--radius-lg); box-shadow: 0 20px 60px rgba(0,0,0,0.15); border: 3px solid rgba(164,25,91,0.2); object-fit:cover; display:block;">
+                </div>
+                <div class="col-lg-7 reveal reveal-delay-2" style="display:flex; align-items:center;">
+                    <div class="definition-box" style="margin:0; width:100%;">
+                        <h5><i class="bi bi-info-circle me-2"></i>Definición General</h5>
+                        <p>
+                            Los <strong>tipos de comunicación</strong> hacen referencia a las diferentes maneras en que
+                            las
+                            personas expresan sus ideas, emociones y necesidades. Según el estilo comunicativo, podemos
+                            identificar cuatro grandes categorías: la <strong>comunicación agresiva</strong>,
+                            caracterizada por
+                            la imposición y la hostilidad; la <strong>comunicación pasiva</strong>, donde el individuo
+                            evita
+                            expresar sus sentimientos; la <strong>comunicación pasivo-agresiva</strong>, que combina la
+                            evasión
+                            con expresiones indirectas de malestar; y la <strong>comunicación asertiva</strong>,
+                            considerada la
+                            más saludable, ya que permite expresar pensamientos y sentimientos de manera clara,
+                            respetuosa y
+                            directa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipos cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-sm-6 col-lg-3 reveal reveal-delay-1">
+                    <div class="tipo-card" style="border-top-color:#e74c3c;">
+                        <div class="tipo-icon" style="background:#fdecea; color:#e74c3c;">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                        <h5>Agresiva</h5>
+                        <p>Se impone sobre los demás sin respetar sus sentimientos ni opiniones. Genera conflicto y
+                            tensión en las relaciones interpersonales.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 reveal reveal-delay-2">
+                    <div class="tipo-card" style="border-top-color:#3498db;">
+                        <div class="tipo-icon" style="background:#eaf4fd; color:#3498db;">
+                            <i class="bi bi-cloud-drizzle-fill"></i>
+                        </div>
+                        <h5>Pasiva</h5>
+                        <p>El individuo no expresa sus necesidades ni defiende sus derechos, cediendo constantemente
+                            ante los demás para evitar conflictos.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 reveal reveal-delay-3">
+                    <div class="tipo-card" style="border-top-color:#e67e22;">
+                        <div class="tipo-icon" style="background:#fef5ec; color:#e67e22;">
+                            <i class="bi bi-shield-exclamation"></i>
+                        </div>
+                        <h5>Pasivo-Agresiva</h5>
+                        <p>Combina la evasión con la hostilidad indirecta. La persona aparenta acuerdo pero actúa de
+                            forma opuesta o saboteadora.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 reveal reveal-delay-1">
+                    <div class="tipo-card" style="border-top-color:var(--primary);">
+                        <div class="tipo-icon" style="background:var(--primary-light); color:var(--primary);">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <h5>Asertiva</h5>
+                        <p>Permite expresar ideas y sentimientos de forma clara y respetuosa. Es el estilo más efectivo
+                            para las relaciones sanas y productivas.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════ VISOR DE DOCUMENTOS ════ -->
+    <section class="content-section bg-alt">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="section-eyebrow">Evidencias</span>
+                <h2 class="section-title">Talleres de la temática</h2>
+                <div class="accent-line centered"></div>
+                <p class="text-muted" style="max-width:500px; margin:0 auto; font-size:0.9rem;">
+                    Visualiza los documentos Word de cada integrante directamente en el navegador.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Doc 1 -->
+                <div class="col-md-4 reveal reveal-delay-1">
+                    <div class="doc-card">
+                        <div class="doc-card-header">
+                            <div class="doc-icon"><i class="bi bi-file-earmark-word-fill"></i></div>
+                            <div>
+                                <h6>Taller Tipos de Comunicación</h6>
+                                <small><i class="bi bi-person me-1"></i>Integrante: Ana María Mesa</small>
+                            </div>
+                        </div>
+                        <div class="doc-preview" id="preview-1">
+                            <i class="bi bi-file-earmark-word"></i>
+
+                        </div>
+                        <div class="doc-card-footer">
+                            <button class="btn-doc"
+                                onclick="loadDocxFromUrl('docs/TallerTiposComunicacion1.docx', 'preview-1', 'Taller Tipos de Comunicación')">
+                                <i class="bi bi-eye"></i> Ver documento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doc 2 -->
+                <div class="col-md-4 reveal reveal-delay-2">
+                    <div class="doc-card">
+                        <div class="doc-card-header">
+                            <div class="doc-icon"><i class="bi bi-file-earmark-word-fill"></i></div>
+                            <div>
+                                <h6>Taller Tipos de Comunicación</h6>
+                                <small><i class="bi bi-person me-1"></i>Integrante: Laura Ulloa</small>
+                            </div>
+                        </div>
+                        <div class="doc-preview" id="preview-2">
+                            <i class="bi bi-file-earmark-word"></i>
+
+                        </div>
+                        <div class="doc-card-footer">
+                            <button class="btn-doc"
+                                onclick="loadDocxFromUrl('docs/TallerTiposComunicacion2.docx', 'preview-2', 'Taller Tipos de Comunicación')">
+                                <i class="bi bi-eye"></i> Ver documento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="col-md-4 reveal reveal-delay-3">
+                    <div class="doc-card">
+                        <div class="doc-card-header">
+                            <div class="doc-icon"><i class="bi bi-file-earmark-word-fill"></i></div>
+                            <div>
+                                <h6>Taller Tipos de Comunicación</h6>
+                                <small><i class="bi bi-person me-1"></i>Integrante: Mariana Cardona</small>
+                            </div>
+                        </div>
+                        <div class="doc-preview" id="preview-3">
+                            <i class="bi bi-file-earmark-word"></i>
+
+                        </div>
+                        <div class="doc-card-footer">
+                            <button class="btn-doc"
+                                onclick="loadDocxFromUrl('docs/TallerComunicacionAsertiva.docx', 'preview-3', 'Taller Tipos de Comunicación')">
+                                <i class="bi bi-eye"></i> Ver documento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ REFLEXIÓN TIPOS DE COMUNICACIÓN ════ -->
+    <section class="content-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="section-eyebrow">Aprendizajes</span>
+                <h2 class="section-title">Reflexión sobre los Tipos de Comunicación</h2>
+                <div class="accent-line centered"></div>
+                <p class="text-muted" style="max-width:500px; margin:0 auto; font-size:0.9rem;">
+                    Pensamientos personales de cada integrante sobre lo aprendido en esta temática.
+                </p>
+            </div>
+
+            <div class="d-flex flex-column align-items-center gap-4">
+
+                <!-- Reflexión 1 -->
+                <div class="reflexion-fila reveal" style="width:70%;">
+                    <div class="reflexion-fila-header">
+                        <div class="reflexion-autor-dot">A</div>
+                        <div>
+                            <span class="reflexion-fila-nombre">Ana María Mesa</span>
+                            <span class="reflexion-fila-badge">Integrante</span>
+                        </div>
+                    </div>
+                    <p>En mi opinión, conocer los tipos de comunicación me hizo darme cuenta de que no solo nos
+                        comunicamos cuando hablamos, sino también con nuestras acciones, expresiones y forma de
+                        comportarnos. Muchas veces un gesto o una mirada pueden decir más que las palabras. Creo que
+                        aprender sobre este tema es importante porque nos ayuda a entender mejor a las demás personas y
+                        a expresarnos de una manera más clara y respetuosa. Al final, una buena comunicación es la base
+                        para convivir mejor, resolver conflictos y fortalecer las relaciones tanto en la universidad
+                        como en la vida diaria.</p>
+                </div>
+
+                <!-- Reflexión 2 -->
+                <div class="reflexion-fila reveal reveal-delay-1" style="width:70%;">
+                    <div class="reflexion-fila-header">
+                        <div class="reflexion-autor-dot">L</div>
+                        <div>
+                            <span class="reflexion-fila-nombre">Laura Ulloa</span>
+                            <span class="reflexion-fila-badge">Integrante</span>
+                        </div>
+                    </div>
+                    <p>Gracias al aprendizaje sobre los diferentes tipos de comunicación, comprendí que las personas se
+                        expresan de diversas maneras, aunque no siempre lo hacen de la forma más adecuada. La
+                        comunicación asertiva se considera la más respetuosa y efectiva, pero también es una de las más
+                        difíciles de poner en práctica. Desarrollarla no es algo que ocurra de un día para otro, sino
+                        que requiere tiempo, paciencia, respeto e incluso valentía.
+                        Además, este aprendizaje me dejó reconocer mi propia forma de comunicarme y la manera en que
+                        se expresan las personas que me rodean. Esto me ayuda a identificar los aspectos que debo
+                        mejorar para lograr una comunicación más asertiva en los diferentes ámbitos de mi vida. Es
+                        importante evitar las formas de comunicación que resulten poco amables o irrespetuosas hacia los
+                        demás, así como aquellas que impidan expresar y defender mis necesidades y derechos. En su
+                        lugar, debo implementar una comunicación basada en el respeto mutuo, que me permita expresar de
+                        manera clara mis ideas, necesidades e inconformidades.
+                    </p>
+                </div>
+
+                <!-- Reflexión 3 -->
+                <div class="reflexion-fila reveal reveal-delay-2" style="width:70%;">
+                    <div class="reflexion-fila-header">
+                        <div class="reflexion-autor-dot">M</div>
+                        <div>
+                            <span class="reflexion-fila-nombre">Mariana Cardona</span>
+                            <span class="reflexion-fila-badge">Integrante</span>
+                        </div>
+                    </div>
+                    <p>De los tipos de comunicación aprendi que cada uno influye mucho en la forma en que nos
+                        relacionamos con los demás. Antes no me daba cuenta de que muchas veces una persona puede
+                        comunicarse de manera pasiva, quedándose callada y poniendo siempre a los demás por delante, o
+                        de forma agresiva, diciendo las cosas sin importar cómo se sientan los otros. También que existe
+                        la comunicación pasivo-agresiva, donde en vez de hablar de frente, se usan indirectas o
+                        sarcasmos para expresar el enojo o la rabia. Lo que más me dejó este tema fue aprender sobre la
+                        comunicación asertiva ella es la que busca un equilibrio entre todos esos estilos. Nos enseña a
+                        decir lo que pensamos y sentimos con respeto, sin quedarnos callados, pero tampoco atacando a
+                        los demás. Creo que aprender a comunicarnos de esta manera puede evitar muchos problemas y
+                        malentendidos, tanto en la familia, como con los amigos o en el estudio . En lo personal, me
+                        hizo pensar que debo mejorar la forma en la que expreso mis ideas y aprender a escuchar más a
+                        los demás. Al final,comunicarnos no solo es hablar, sino también en respetar, comprender y
+                        buscar soluciones sin crear conflictos innecesarios.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ MODAL VISOR ════ -->
+    <div class="modal fade docx-modal" id="docModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <span class="modal-title" id="docModalTitle">
+                        <i class="bi bi-file-earmark-word-fill" style="color:#4fc3f7"></i>
+                        Visualizador de Documento
+                    </span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="docx-viewer-toolbar">
+                        <i class="bi bi-file-earmark-word-fill" style="color:#2B579A"></i>
+                        <span id="modalDocName">—</span>
+                    </div>
+                    <div id="docxRenderArea" class="loading">
+                        <div class="text-center text-muted">
+                            <i class="bi bi-file-earmark-word display-4 d-block mb-3"
+                                style="color:#2B579A; opacity:0.3"></i>
+                            Carga un archivo .docx para visualizarlo aquí
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ FOOTER ════ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="footer-brand">La <span>Comunicación</span></div>
+                    <p>Proyecto final educativo desarrollado para el tercer trimestre. Explora los
+                        fundamentos de la comunicación humana.</p>
+                </div>
+                <div class="col-md-3 offset-md-1">
+                    <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; font-weight:600; margin-bottom:0.8rem;">
+                        Páginas</p>
+                    <ul class="list-unstyled" style="font-size:0.85rem;">
+                        <li class="mb-1"><a href="index.html"
+                                style="color:rgba(255,255,255,0.4); text-decoration:none;">Inicio</a></li>
+                        <li class="mb-1"><a href="tiposComunicacion.html"
+                                style="color:rgba(255,255,255,0.4); text-decoration:none;">Tipos de Comunicación</a>
+                        </li>
+                        <li class="mb-1"><a href="funcionesLenguaje.html"
+                                style="color:rgba(255,255,255,0.4); text-decoration:none;">Funciones del Lenguaje</a>
+                        </li>
+                        <li><a href="comunicacionNoVerbal.html"
+                                style="color:rgba(255,255,255,0.4); text-decoration:none;">Comunicación No Verbal</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider" />
+            <p class="text-center footer-copy">
+                &copy; 2026— Proyecto Final · Trimestre III
+            </p>
+        </div>
+    </footer>
+
+    <button id="backToTop" aria-label="Volver al inicio"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- mammoth.js para renderizar .docx -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Almacena el HTML renderizado por previewId
+        const docStore = {};
+
+        function loadDocx(input, previewId, docName) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const previewEl = document.getElementById(previewId);
+
+            // Mostrar spinner mientras carga
+            previewEl.innerHTML = `
+        <div class="spinner-border text-primary" style="color:var(--primary)!important" role="status"></div>
+        <small class="mt-2">Procesando documento...</small>
+      `;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const arrayBuffer = e.target.result;
+                mammoth.convertToHtml({ arrayBuffer })
+                    .then(result => {
+                        const html = result.value || '<p class="text-muted">El documento está vacío o no se pudo leer.</p>';
+                        docStore[previewId] = { html, name: docName };
+
+                        // Preview compacta dentro de la tarjeta
+                        previewEl.innerHTML = `
+              <div style="width:100%; max-height:180px; overflow:hidden; position:relative; text-align:left; padding:0.5rem 1rem; font-size:0.78rem; line-height:1.5; color:#444;">
+                ${html}
+                <div style="position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(transparent,#f4f4f6);"></div>
+              </div>
+            `;
+
+                        // Actualizar texto del botón
+                        const footer = previewEl.closest('.doc-card').querySelector('.doc-card-footer');
+                        const label = footer.querySelector('label');
+                        label.innerHTML = `<i class="bi bi-check-circle"></i> Cargado`;
+                        label.style.background = '#27ae60';
+                    })
+                    .catch(() => {
+                        previewEl.innerHTML = `
+              <i class="bi bi-exclamation-triangle" style="font-size:2rem; color:#e74c3c; opacity:0.5"></i>
+              <span style="color:#e74c3c">Error al leer el documento</span>
+              <small>Verifica que sea un archivo .docx válido</small>
+            `;
+                    });
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function openDocModal(previewId, title) {
+            const modal = new bootstrap.Modal(document.getElementById('docModal'));
+            const renderArea = document.getElementById('docxRenderArea');
+            const modalName = document.getElementById('modalDocName');
+            const modalTitle = document.getElementById('docModalTitle');
+
+            if (docStore[previewId]) {
+                renderArea.classList.remove('loading');
+                renderArea.innerHTML = docStore[previewId].html;
+                modalName.textContent = docStore[previewId].name;
+                modalTitle.innerHTML = `<i class="bi bi-file-earmark-word-fill" style="color:#4fc3f7"></i> ${title}`;
+            } else {
+                renderArea.classList.add('loading');
+                renderArea.innerHTML = `
+          <div class="text-center text-muted">
+            <i class="bi bi-upload display-4 d-block mb-3" style="opacity:0.3"></i>
+            <p>Primero carga el archivo .docx en la tarjeta correspondiente.</p>
+          </div>
+        `;
+                modalName.textContent = title;
+            }
+            modal.show();
+        }
+
+        async function loadDocxFromUrl(url, previewId, docName) {
+            const renderArea = document.getElementById('docxRenderArea');
+            const modalName = document.getElementById('modalDocName');
+            const modalTitle = document.getElementById('docModalTitle');
+            const modal = new bootstrap.Modal(document.getElementById('docModal'));
+
+            // Abrir el modal de inmediato con spinner
+            renderArea.classList.add('loading');
+            renderArea.innerHTML = `
+    <div class="text-center text-muted">
+      <div class="spinner-border mb-3" style="color:var(--primary); width:3rem; height:3rem;" role="status"></div>
+      <p>Cargando documento...</p>
+    </div>
+  `;
+            modalTitle.innerHTML = `<i class="bi bi-file-earmark-word-fill" style="color:#4fc3f7"></i> ${docName}`;
+            modalName.textContent = url.split('/').pop();
+            modal.show();
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('No se encontró el archivo');
+                const arrayBuffer = await response.arrayBuffer();
+                const result = await mammoth.convertToHtml({ arrayBuffer });
+                const html = result.value || '<p class="text-muted">Documento vacío.</p>';
+
+                docStore[previewId] = { html, name: docName };
+
+                renderArea.classList.remove('loading');
+                renderArea.innerHTML = html;
+
+            } catch (err) {
+                renderArea.classList.remove('loading');
+                renderArea.innerHTML = `
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-exclamation-triangle display-4 d-block mb-3" style="color:#e74c3c; opacity:0.5"></i>
+        <p style="color:#e74c3c; font-weight:600;">No se pudo cargar el documento</p>
+        <small>Verifica que el archivo esté en la carpeta /docs</small>
+      </div>
+    `;
+            }
+        }
+    </script>
+</body>
+
+</html>
